@@ -1,7 +1,6 @@
 import { LandingNav } from "@/components/landing/LandingNav";
 import { LandingFooter } from "@/components/landing/LandingFooter";
-import { ChangelogRuntime } from "@/components/landing/ChangelogRuntime";
-import { changelogDataLang, loadChangelogBootstrap } from "@/lib/changelog";
+import release from "@/data/pandb-release.json";
 import { buildMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import { resolveLang } from "@/lib/i18n";
@@ -34,7 +33,6 @@ export default async function ChangelogPage({ params }: { params: Promise<{ lang
   const { lang } = await params;
   const l = resolveLang(lang);
   const t = i18n[l];
-  const initialData = await loadChangelogBootstrap(changelogDataLang(l));
 
   return (
     <main className="min-h-screen bg-landing-bg text-landing-ink">
@@ -44,7 +42,7 @@ export default async function ChangelogPage({ params }: { params: Promise<{ lang
       <h1 className="sr-only">{t.title}</h1>
 
       <div className="max-w-[1400px] mx-auto px-7 pt-28 pb-24 max-[760px]:px-[18px] max-[760px]:pt-24">
-        <ChangelogRuntime lang={l} index={initialData.index} initialRelease={initialData.initialRelease} fallbackReleases={initialData.fallbackReleases} />
+        <h2>PanDB {release.version}</h2><p>{l === "cn" ? "2026-12-07：发行文档修订；Linux Web 运行包构建于 2026-12-05，内容不变。" : "2026-12-07: release documentation revision; the Linux Web runtime was built on 2026-12-05 and is unchanged."}</p><a className="landing-inline-link" href={release.releaseUrl}>{l === "cn" ? "查看 GitHub 正式发行记录" : "View the official GitHub release"}</a>
       </div>
 
       <LandingFooter lang={l} />

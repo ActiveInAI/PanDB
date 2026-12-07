@@ -4,7 +4,7 @@
 
 # PanDB
 
-**轻量、AI 原生的数据库管理平台，支持 70+ 种数据库，提供桌面端、Docker、CLI 与 MCP Server。**
+**轻量、AI 原生的数据库管理平台，支持多种数据库与数据系统连接配置，提供桌面端、Docker、CLI 与 MCP Server。**
 
 [GitHub](https://github.com/ActiveInAI/PanDB) · [English](README.md)
 
@@ -17,8 +17,8 @@ Windows 桌面支持目标为 Windows 11 及以上；不再维护 Windows 7/10 �
 <table>
   <tr>
     <td width="50%">
-      <h3>🪶 25 MB，极致轻量</h3>
-      <p>无需 Java 运行环境，无需 Python 虚拟环境，不内嵌 Chromium。PanDB 是单个小巧的二进制文件——下载、安装、连接。DBeaver 依赖 Java；TablePlus 是 Freemium。PanDB 全平台可用，无需额外运行时。</p>
+      <h3>轻量架构，按需驱动</h3>
+      <p>Tauri 与 Rust 桌面架构不捆绑 Chromium；JDBC、插件和部分驱动按需提供额外运行时。实际包大小以发行附件为准。</p>
     </td>
     <td width="50%">
       <h3>🤖 AI 原生集成在编辑器里</h3>
@@ -49,9 +49,9 @@ Windows 桌面支持目标为 Windows 11 及以上；不再维护 Windows 7/10 �
 
 ## 功能特性
 
-### 70+ 种数据库，一个工具搞定
+### 数据库与数据系统连接配置
 
-MySQL、PostgreSQL、SQLite、Cloudflare D1、Redis、MongoDB、DuckDB、ClickHouse、SQL Server、Oracle、Elasticsearch、Easysearch、MariaDB、TiDB、OceanBase、openGauss、GaussDB、KWDB、KingBase、Vastbase、GoldenDB、Doris、SelectDB、StarRocks、Manticore Search、Redshift、DM、TDengine、虚谷 XuguDB、CockroachDB、Access、HighGo、UXDB 等数据库都能直接连接。Agent/JDBC 方向的配置还可扩展到 H2、Snowflake、Trino、Hive、DB2、Informix、Neo4j、Cassandra、BigQuery、Kylin、SunDB、JDBCX 和自定义 JDBC。新增的原生与 Agent 驱动还覆盖了 Databricks、SAP HANA、Teradata、Vertica、Firebird、Exasol、崖山 YashanDB、GBase、Databend、RQLite、Turso、InfluxDB、QuestDB、IoTDB、etcd、IRIS 等。全部装进约 20 MB 的应用里，不内嵌 Chromium。
+MySQL、PostgreSQL、SQLite、Cloudflare D1、Redis、MongoDB、DuckDB、ClickHouse、SQL Server、Oracle、Elasticsearch、Easysearch、MariaDB、TiDB、OceanBase、openGauss、GaussDB、KWDB、KingBase、Vastbase、GoldenDB、Doris、SelectDB、StarRocks、Manticore Search、Redshift、DM、TDengine、虚谷 XuguDB、CockroachDB、Access、HighGo、UXDB 等数据库都能直接连接。Agent/JDBC 方向的配置还可扩展到 H2、Snowflake、Trino、Hive、DB2、Informix、Neo4j、Cassandra、BigQuery、Kylin、SunDB、JDBCX 和自定义 JDBC。新增的原生与 Agent 驱动还覆盖了 Databricks、SAP HANA、Teradata、Vertica、Firebird、Exasol、崖山 YashanDB、GBase、Databend、RQLite、Turso、InfluxDB、QuestDB、IoTDB、etcd、IRIS 等。 连接能力因驱动而异。
 
 ### 查询编辑器
 
@@ -113,10 +113,10 @@ SSH 隧道（密钥和密码认证）· 数据库和 AI 代理设置 · 断线�
 
 ## AI 编程助手集成 (MCP)
 
-PanDB 提供 [MCP Server](packages/mcp-server/)，让 AI 编程助手直接使用 PanDB 中已配置的数据库连接查询数据。
+PanDB 提供 [MCP Server 源码](packages/mcp-server/)。本次发行没有独立 MCP 安装包；以下为从源码构建与配置参考。
 
 ```bash
-npx @dbx-app/mcp-server
+cargo build --locked --release -p dbx-mcp
 ```
 
 在 `.mcp.json` 中添加：
@@ -124,7 +124,7 @@ npx @dbx-app/mcp-server
 ```json
 {
   "mcpServers": {
-    "dbx": { "command": "npx", "args": ["-y", "@dbx-app/mcp-server"] }
+    "pandb": { "command": "/absolute/path/to/PanDB/target/release/dbx-mcp" }
   }
 }
 ```
@@ -133,7 +133,7 @@ npx @dbx-app/mcp-server
 
 为兼容升级，旧配置中的 `DBX_MCP_ALLOW_WRITES=0`（或 `false`）仅在中央 MCP 策略首次保存前继续作为只读限制；它不能开启写入，也不能覆盖已经保存的中央策略。
 
-Windows 便携版需要在 MCP 配置中设置 `PANDB_DATA_DIR`，指向 `PanDB.exe` 同级的 `data` 目录（即包含 `dbx.db` 的文件夹）。
+对于从源码构建的 Windows 便携版，需要在 MCP 配置中设置 `PANDB_DATA_DIR`，指向 `PanDB.exe` 同级的 `data` 目录（即包含 `dbx.db` 的文件夹）。
 
 如果连接的是 PanDB Web 或 Docker 部署，请让 MCP Server 指向 Web 后端 API。如果 Web 登录页需要密码，`PANDB_WEB_PASSWORD` 填写同一个 Web 登录密码：
 
@@ -141,7 +141,7 @@ Windows 便携版需要在 MCP 配置中设置 `PANDB_DATA_DIR`，指向 `PanDB.
 {
   "mcpServers": {
     "pandb": {
-      "command": "pandb-mcp-server",
+      "command": "/absolute/path/to/PanDB/target/release/dbx-mcp",
       "env": {
         "PANDB_WEB_URL": "http://localhost:4224",
         "PANDB_WEB_PASSWORD": "你的 Web 登录密码"
@@ -155,7 +155,25 @@ Windows 便携版需要在 MCP 配置中设置 `PANDB_DATA_DIR`，指向 `PanDB.
 
 ## 安装
 
-PanDB 首个公开发行版正在准备中；当前请从源码构建，并按下方“快速开始”完成开发环境配置。已有安装在迁移期间保持兼容，但旧下载渠道不代表 PanDB 发行版。
+[PanDB 1.0.0 正式发行版](https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207)
+
+| 附件 | 压缩后大小 | 状态 |
+|---|---:|---|
+| [Linux x86_64 Web 运行包](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-v1.0.0-linux-x64-local.tar.gz) | 126.16 MiB | Ubuntu 本机已验收，含后端、前端和 DuckDB 驱动 |
+| [Web 静态前端](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-frontend-v1.0.0.zip) | 11.40 MiB | 需要兼容的 PanDB 后端 |
+| Windows/macOS/Linux 原生桌面安装包 | — | 本版本尚未发布 |
+
+[SHA-256 校验文件](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/SHA256SUMS.txt) · [验收记录](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/BUILD-VERIFICATION.md)
+
+Linux 运行包采用 glibc 动态链接（Rust dev profile，去除调试段），不是静态运行包或原生桌面安装器。其他数据库驱动可能需要额外组件。下载并核验压缩包后运行：
+
+```bash
+tar -xzf PanDB-web-v1.0.0-linux-x64-local.tar.gz
+cd PanDB-web-linux-x64
+./start.sh
+```
+
+打开 http://127.0.0.1:4224 完成首次密码设置；默认仅监听本机，数据保存在 `~/.pandb-web`。其他系统请从源码构建。上游 DBX 安装包和包管理器渠道不属于 PanDB 发行版。
 
 ## 自托管 (Docker)
 
@@ -178,9 +196,9 @@ environment:
 
 ### 环境要求
 
-- [Node.js](https://nodejs.org/) >= 18
-- [pnpm](https://pnpm.io/)
-- [Rust](https://www.rust-lang.org/tools/install) >= 1.88
+- [Node.js](https://nodejs.org/) >= 22.13.0 (CI: 26.13.0)
+- [pnpm](https://pnpm.io/) 12.16.1
+- [Rust](https://www.rust-lang.org/tools/install) 1.99.1
 
 #### 系统依赖
 
@@ -239,7 +257,7 @@ make dev-backend   # 后端
 make docs
 ```
 
-PanDB 官网文档位于 `docs/` 目录。如果你想贡献官网内容或文档页面，请修改 `docs/` 下的文件，并运行 `make docs` 在本地预览文档站。
+PanDB 文档站源码位于 `docs/` 目录。如果你想贡献官网内容或文档页面，请修改 `docs/` 下的文件，并运行 `make docs` 在本地预览文档站。
 
 需要干净、可重复创建的本地数据库实例时，可使用 [`deploy/database/`](deploy/database/README.zh-CN.md) 下的带版本 Docker Compose 配方：
 
@@ -263,7 +281,7 @@ cd agents
 make package
 ```
 
-安装包输出在 `src-tauri/target/release/bundle/` 目录。
+安装包输出在 `target/release/bundle/` 目录。
 
 `pnpm build` 会在运行 Vite 前显式清理根目录的 `dist/`，确保桌面打包使用重新生成的前端资源。
 
@@ -294,7 +312,7 @@ make package
 
 <details>
 <summary><strong>PanDB 会收集用户数据吗？</strong></summary>
-不会。PanDB 不收集任何遥测数据。开启更新通知时，桌面端会通过所选更新源检查新版本并静默下载安装包；下载并校验完成后，更新入口显示提示，只有点击“重启并更新”才会安装。已下载的安装包会保留到下次启动，也可忽略该版本。你可以在设置中关闭自动检查和下载。
+本次发行未完成完整遥测审计。更新、AI 服务及可选驱动和插件可能访问配置的网络地址，请核对设置与源码。
 </details>
 
 <details>
@@ -305,7 +323,7 @@ make package
 
 <details>
 <summary><strong>PanDB 和 DBeaver / TablePlus / Beekeeper Studio 有什么区别？</strong></summary>
-PanDB 仅 20 MB，无需运行时依赖（无需 Java、无需 Python）。AI 和 MCP 是原生内置功能，不是插件。单一代码库同时支持 70+ 数据库、桌面端、Docker 和 Web。
+ 连接能力因驱动而异。AI 和 MCP 是原生内置功能，不是插件。单一代码库同时支持 70+ 数据库、桌面端、Docker 和 Web。
 </details>
 
 <details>

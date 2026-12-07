@@ -172,6 +172,7 @@ export function PluginsClient({
       <section className="max-w-[1180px] mx-auto px-6 pt-32 pb-24">
         {/* Kept for screen readers/SEO; the visual headline is the section titles. */}
         <h1 className="sr-only">{t.title}</h1>
+        <p className="mb-4 text-sm text-landing-muted">{lang === "cn" ? "下方为上游 DBX 兼容资源目录，未随 PanDB 1.0.0 统一发行或逐项验证。" : "The following upstream DBX compatibility catalog is not part of the PanDB 1.0.0 release or individually verified for it."}</p>
 
         {refreshFailed && <p className="text-[13px] text-landing-muted">{t.refreshError}</p>}
 

@@ -11,7 +11,7 @@ test("document text preserves exact source provenance and code blocks", async ()
   const body = "## Example\n\n```sql\nSELECT 1;\n```";
   const output = await documentMarkdown({ url: "/cn/docs/mcp", data: { title: "MCP 集成", description: "受控访问", getText: async () => body } });
   assert.ok(output.startsWith("# MCP 集成\n"));
-  assert.ok(output.includes("Source: https://dbxio.com/cn/docs/mcp\n"));
+  assert.ok(output.includes("Source: http://localhost:3000/cn/docs/mcp\n"));
   assert.ok(output.includes("Language: zh-CN"));
   assert.ok(output.includes(body));
 });
@@ -22,8 +22,8 @@ test("LLM index contains both languages without mutating page order", () => {
     { url: "/cn/docs/mcp", data: { title: "MCP 集成", description: "工具", getText: async () => "" } },
   ];
   const output = llmsIndex(pages);
-  assert.ok(output.includes("https://dbxio.com/en/markdown/mcp.md"));
-  assert.ok(output.includes("https://dbxio.com/cn/markdown/mcp.md"));
+  assert.ok(output.includes("http://localhost:3000/en/markdown/mcp.md"));
+  assert.ok(output.includes("http://localhost:3000/cn/markdown/mcp.md"));
   assert.ok(output.includes("Apache-2.0"));
   assert.equal(pages[0].url, "/en/docs/mcp");
 });

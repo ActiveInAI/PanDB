@@ -1,3 +1,5 @@
+> Nix source build guidance. The current PanDB 1.0.0 GitHub release does not include a prebuilt Nix or native desktop package. See [release availability](README.md#installation).
+
 ##  Add to NixOS system configuration
 
 Add PanDB as a flake input and include the package in `environment.systemPackages`.

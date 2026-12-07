@@ -4,21 +4,21 @@
 
 # PanDB
 
-**Lightweight, AI-native database management for 70+ databases. Desktop, Docker, CLI, and MCP Server.**
+**Lightweight, AI-native database management for multiple database and data-system profiles. Desktop, Docker, CLI, and MCP Server.**
 
 [GitHub](https://github.com/ActiveInAI/PanDB) · [简体中文](README.zh-CN.md)
 
 </div>
 
-Supported Windows desktop: Windows 11 and later. Windows 7/10 compatibility builds and validation are no longer maintained.
+Supported Windows desktop: Windows 11 and later is the desktop support target; native Windows installers are not published for this release.
 
 ## Why PanDB?
 
 <table>
   <tr>
     <td width="50%">
-      <h3>🪶 25 MB, zero runtime bloat</h3>
-      <p>No Java JRE. No Python venv. No bundled Chromium. PanDB ships as a single small binary — download, install, connect. DBeaver needs Java; TablePlus is Freemium. PanDB runs everywhere with nothing extra.</p>
+      <h3>Lean architecture, optional drivers</h3>
+      <p>Tauri and Rust desktop architecture without bundled Chromium. JDBC, plugins and some drivers require additional components. Download size depends on the actual release artifact.</p>
     </td>
     <td width="50%">
       <h3>🤖 AI that lives in your editor</h3>
@@ -32,7 +32,7 @@ Supported Windows desktop: Windows 11 and later. Windows 7/10 compatibility buil
     </td>
     <td>
       <h3>🌐 Desktop + Docker + Web</h3>
-      <p>Native app on macOS, Windows, and Linux. Self-host via Docker for team access. Web version for browser-only environments. Same feature set. Same connections.</p>
+      <p>Native app on macOS, Windows, and Linux. Self-host via Docker for team access. Web version for browser-only environments. Feature availability varies by runtime.</p>
     </td>
   </tr>
   <tr>
@@ -42,16 +42,16 @@ Supported Windows desktop: Windows 11 and later. Windows 7/10 compatibility buil
     </td>
     <td>
       <h3>🧩 Plugin ecosystem</h3>
-      <p>Extend DBX with signed, sandboxed plugins from the built-in store — S3, Kubernetes, LDAP, and more. Build your own with the Go / TypeScript SDK.</p>
+      <p>Extend PanDB with signed, sandboxed plugins from the built-in store — S3, Kubernetes, LDAP, and more. Build your own with the Go / TypeScript SDK.</p>
     </td>
   </tr>
 </table>
 
 ## Features
 
-### 70+ Databases, One Tool
+### Database and data-system profiles
 
-MySQL, PostgreSQL, SQLite, Cloudflare D1, Redis, MongoDB, DuckDB, ClickHouse, SQL Server, Oracle, Elasticsearch, Easysearch, Qdrant, Milvus, Weaviate, MariaDB, TiDB, OceanBase, openGauss, GaussDB, KWDB, KingBase, Vastbase, GoldenDB, Doris, SelectDB, StarRocks, Manticore Search, Redshift, DM, TDengine, XuguDB, CockroachDB, Access, HighGo, UXDB, and more. Agent/JDBC-oriented profiles extend PanDB to H2, Snowflake, Trino, PrestoSQL, Hive, DB2, Informix, Neo4j, Cassandra, BigQuery, Kylin, SunDB, JDBCX, and custom JDBC connections. New native and agent-driven drivers also cover Databricks, SAP HANA, Teradata, Vertica, Firebird, Exasol, YashanDB, GBase 8a/8s, Databend, RQLite, Turso, InfluxDB, QuestDB, IoTDB, etcd, ZooKeeper, Nacos, IRIS, and more. Message queue admin is also available for Pulsar, Kafka, and RocketMQ. All in a single ~20 MB app. No bundled Chromium.
+MySQL, PostgreSQL, SQLite, Cloudflare D1, Redis, MongoDB, DuckDB, ClickHouse, SQL Server, Oracle, Elasticsearch, Easysearch, Qdrant, Milvus, Weaviate, MariaDB, TiDB, OceanBase, openGauss, GaussDB, KWDB, KingBase, Vastbase, GoldenDB, Doris, SelectDB, StarRocks, Manticore Search, Redshift, DM, TDengine, XuguDB, CockroachDB, Access, HighGo, UXDB, and more. Agent/JDBC-oriented profiles extend PanDB to H2, Snowflake, Trino, PrestoSQL, Hive, DB2, Informix, Neo4j, Cassandra, BigQuery, Kylin, SunDB, JDBCX, and custom JDBC connections. New native and agent-driven drivers also cover Databricks, SAP HANA, Teradata, Vertica, Firebird, Exasol, YashanDB, GBase 8a/8s, Databend, RQLite, Turso, InfluxDB, QuestDB, IoTDB, etcd, ZooKeeper, Nacos, IRIS, and more. Message queue admin is also available for Pulsar, Kafka, and RocketMQ. Capabilities vary by driver; actual release sizes are listed below.
 
 ### Query Editor
 
@@ -113,10 +113,10 @@ Dark mode with native title bar sync · 9 editor themes · English, 简体中文
 
 ## AI Agent Integration (MCP)
 
-PanDB provides a separate [Rust-powered MCP server](packages/mcp-server/) that lets AI coding agents query databases using connections configured in PanDB. The MCP server is distributed independently from the desktop application, so installing PanDB does not automatically install the MCP executable.
+PanDB provides a separate [Rust-powered MCP server](packages/mcp-server/) that lets AI coding agents query databases using connections configured in PanDB. The current PanDB release does not ship a standalone MCP executable. Build it from source and configure its actual path; upstream npm packages are separate distributions.
 
 ```bash
-npx @dbx-app/mcp-server
+cargo build --locked --release -p dbx-mcp
 ```
 
 Add to your `.mcp.json`:
@@ -124,7 +124,7 @@ Add to your `.mcp.json`:
 ```json
 {
   "mcpServers": {
-    "dbx": { "command": "npx", "args": ["-y", "@dbx-app/mcp-server"] }
+    "pandb": { "command": "/absolute/path/to/PanDB/target/release/dbx-mcp" }
   }
 }
 ```
@@ -133,7 +133,7 @@ Manage the connection allowlist and the **Read only**, **Data read/write**, and 
 
 For upgrade compatibility, an existing `DBX_MCP_ALLOW_WRITES=0` (or `false`) remains a read-only restriction only until a central MCP policy is saved for the first time; it can never enable writes or override a saved policy.
 
-Windows portable builds need `PANDB_DATA_DIR` in the MCP config, pointing to the `data` directory next to `PanDB.exe` (the folder that contains `dbx.db`).
+For source-built Windows portable builds, use `PANDB_DATA_DIR` in the MCP config, pointing to the `data` directory next to `PanDB.exe` (the folder that contains `dbx.db`).
 
 For PanDB Web or Docker deployments, point the MCP server at the Web backend API. If the Web login page requires a password, set `PANDB_WEB_PASSWORD` to the same password used there:
 
@@ -141,7 +141,7 @@ For PanDB Web or Docker deployments, point the MCP server at the Web backend API
 {
   "mcpServers": {
     "pandb": {
-      "command": "pandb-mcp-server",
+      "command": "/absolute/path/to/PanDB/target/release/dbx-mcp",
       "env": {
         "PANDB_WEB_URL": "http://localhost:4224",
         "PANDB_WEB_PASSWORD": "your-web-login-password"
@@ -155,7 +155,25 @@ Works with Claude Code, Cursor, Windsurf, and any MCP-compatible agent. Supports
 
 ## Installation
 
-PanDB is currently distributed from source while its first public release is prepared. Clone this repository and follow the development instructions below. Existing installations remain compatible during the transition, but legacy download channels are not PanDB release channels.
+[Official PanDB 1.0.0 release](https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207)
+
+| Artifact | Compressed size | Status |
+|---|---:|---|
+| [Linux x86_64 Web runtime](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-v1.0.0-linux-x64-local.tar.gz) | 126.16 MiB | Tested on Ubuntu; includes backend, frontend and DuckDB driver |
+| [Static Web frontend](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-frontend-v1.0.0.zip) | 11.40 MiB | Requires a compatible PanDB backend |
+| Windows/macOS/Linux native desktop installers | — | Not published for this release |
+
+[SHA-256 checksums](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/SHA256SUMS.txt) · [Verification](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/BUILD-VERIFICATION.md)
+
+The Linux runtime is glibc-linked (Rust dev profile with debug sections stripped), not a static distribution or native desktop installer. Other database drivers may require additional components. Download, verify the archive and run:
+
+```bash
+tar -xzf PanDB-web-v1.0.0-linux-x64-local.tar.gz
+cd PanDB-web-linux-x64
+./start.sh
+```
+
+Open http://127.0.0.1:4224 and complete initial password setup. The launcher binds to loopback by default and stores data in `~/.pandb-web`. Build from source for other platforms. Upstream DBX installers and package-manager channels are not PanDB releases.
 
 ## Self-Hosted (Docker)
 
@@ -178,9 +196,9 @@ When building the frontend with an absolute asset base, set `VITE_PANDB_BASE_PAT
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) >= 18
-- [pnpm](https://pnpm.io/)
-- [Rust](https://www.rust-lang.org/tools/install) >= 1.88
+- [Node.js](https://nodejs.org/) >= 22.13.0 (CI: 26.13.0)
+- [pnpm](https://pnpm.io/) 12.16.1
+- [Rust](https://www.rust-lang.org/tools/install) 1.99.1
 
 #### System Dependencies
 
@@ -241,7 +259,7 @@ Documentation site:
 make docs
 ```
 
-The official PanDB documentation site lives in `docs/`. If you want to improve the website content or documentation pages, edit the files under `docs/` and run `make docs` to preview the site locally.
+The PanDB documentation site source lives in `docs/`. If you want to improve the website content or documentation pages, edit the files under `docs/` and run `make docs` to preview the site locally.
 
 Plugin authors should start with [Develop and Submit DBX Plugins](https://dbxio.com/en/docs/plugin-development). Plugin source normally stays in its own repository; Marketplace listing pull requests go to [`t8y2/dbx-store`](https://github.com/t8y2/dbx-store), while plugin host, SDK, and CLI changes go to this repository.
 
@@ -267,7 +285,7 @@ Build artifacts from `agents/drivers/<db-type>/build/libs/` are picked up by loc
 make package
 ```
 
-The installer will be in `src-tauri/target/release/bundle/`.
+The installer will be in `target/release/bundle/`.
 
 `pnpm build` explicitly removes the previous root `dist/` directory before running Vite, so desktop packaging starts with fresh frontend output.
 
@@ -297,12 +315,12 @@ PanDB is free and open source, but ongoing maintenance, database compatibility t
 
 <details>
 <summary><strong>Is PanDB free?</strong></summary>
-Yes. PanDB is open source under Apache-2.0. All features are free.
+PanDB source is Apache-2.0 licensed. External database services, AI providers and optional third-party components may have separate terms or costs.
 </details>
 
 <details>
 <summary><strong>Does PanDB phone home?</strong></summary>
-No. PanDB does not collect telemetry. The auto-update feature checks GitHub Releases for new versions — you can disable it in settings.
+PanDB uses configured endpoints for updates, AI, drivers and plugins. Review current settings and source before offline deployment; this release was not a telemetry audit.
 </details>
 
 <details>
@@ -312,7 +330,7 @@ Yes. The desktop app works fully offline. For air-gapped driver installs, obtain
 
 <details>
 <summary><strong>How is PanDB different from DBeaver / TablePlus / Beekeeper Studio?</strong></summary>
-PanDB is 20 MB with no runtime dependencies for its native database features (no system Java or Python required). AI is built into the application, while MCP is provided as a separately installed Rust companion package or native binary. It supports 70+ databases across desktop, Docker, and web from a shared Rust core.
+PanDB uses a shared Rust core. Actual download sizes are listed under Installation; JDBC, plugins and some drivers require extra components.
 </details>
 
 <details>

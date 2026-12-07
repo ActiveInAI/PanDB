@@ -14,79 +14,13 @@ AI 助手 → DBX MCP → 你的数据库 → 返回结果
                     ↘ DBX 桌面端（打开或展示结果）
 ```
 
-## 原生安装（推荐）
+## 安装
 
-无需 Node.js。macOS 或 Linux 执行：
-
-```bash
-curl -fsSL https://dbxio.com/install-mcp | sh
-```
-
-Windows 在 PowerShell 中执行：
-
-```powershell
-irm https://dbxio.com/install-mcp.ps1 | iex
-```
-
-脚本校验下载内容，将 `dbx-mcp` 安装到 `~/.dbx/bin`，并打印 Claude Code、Cursor、Codex、ZCode 和通用 MCP 配置。请使用输出中**展开后的可执行文件绝对路径**，不要填写 `~` 或裸命令 `dbx-mcp`：GUI 客户端不一定继承 shell 的 PATH。已有的 `DBX_DATA_DIR` 等环境配置继续有效。DBX 桌面设置优先使用发现的原生二进制，找不到时保留原有 npm 启动方式。
-
-重跑同一安装命令即可升级；版本相同时提示 `already up to date`。版本优先读取 `dbx-mcp --version`，旧版二进制不支持时回退读取 `~/.dbx/bin/.dbx-mcp-version`。断网时安装失败但不会替换现有二进制。下载源依次为 npmjs、npmmirror、GitHub Releases；内容校验不匹配时立即拒绝安装。
-
-macOS 和 Linux 也可以使用 Homebrew：
+本版本未发布独立 PanDB CLI/MCP 安装包。下方命令和兼容标识符仅作为接口参考。上游 DBX 的 npm、Homebrew 和安装脚本不是 PanDB 发行渠道。如需独立二进制，请从 PanDB 源码构建。
 
 ```bash
-brew install t8y2/tap/dbx-mcp
-brew upgrade t8y2/tap/dbx-mcp
+cargo build --locked --release -p dbx-mcp
 ```
-
-Homebrew 安装后，客户端配置使用 `echo "$(brew --prefix)/bin/dbx-mcp"` 输出的绝对路径。此通道只安装 MCP 服务器，不安装独立的 `dbx` CLI。
-
-npm/npx 通道保持兼容。DBX 桌面端现在默认安装独立原生服务，并为已有 npm 用户显示推荐的原生迁移入口。迁移会保留 npm 包作为兜底，也不会自动改写外部客户端文件：请将启动命令替换为页面生成的原生绝对路径，删除 Node/npx 参数并保留 `env`。仍可选择执行 `npm rm -g @dbx-app/mcp-server` 清理旧包。桌面端可以更新和卸载当前的独立原生或 Homebrew 安装；卸载独立原生版本后，保留的 npm 安装会重新成为兜底。
-
-macOS 上，Shell 安装器还会在替换二进制前验证官方 Developer ID 签名及稳定的 `com.dbx.app.mcp` designated requirement。未签名、临时签名、签名身份不符或绑定单次构建哈希的安装包会被拒绝，已安装的程序和版本标记保持不变。此校验针对 Shell 安装器，Homebrew 和 npm 保持各自的安装流程。
-
-## npm 快速开始
-
-<Steps>
-  <Step>
-    ### 安装 MCP Server
-
-    ```bash
-    npm install -g @dbx-app/mcp-server
-    ```
-
-    npm 会自动安装当前平台需要的依赖。不要使用 `--no-optional`。
-  </Step>
-  <Step>
-    ### 配置 AI 助手
-
-    在项目目录创建 `.mcp.json`：
-
-    ```json
-    {
-      "mcpServers": {
-        "dbx": {
-          "command": "npx",
-          "args": ["-y", "@dbx-app/mcp-server"]
-        }
-      }
-    }
-    ```
-
-    如果使用全局安装，可将 `command` 改为 `dbx-mcp-server`。连接 allowlist 和执行权限统一在 **DBX 设置 → MCP** 中管理，常规客户端配置不需要权限环境变量。Windows 便携版请将 `DBX_DATA_DIR` 设置为 `DBX.exe` 同级的 `data` 目录。
-  </Step>
-  <Step>
-    ### 开始使用
-
-    在 AI 助手中直接使用自然语言：
-
-    - "列出我的数据库连接"
-    - "查看 local-pg 上有哪些表"
-    - "查看 users 表的结构"
-    - "查询最近 7 天的订单数量"
-    - "打开 orders 表"（需要 DBX 运行中）
-  </Step>
-</Steps>
 
 ## 支持的 AI 助手
 

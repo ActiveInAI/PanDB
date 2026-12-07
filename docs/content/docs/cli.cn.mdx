@@ -7,37 +7,10 @@ description: 使用原生 DBX CLI 在终端、脚本、CI 和 Codex 中读取连
 
 ## 安装
 
-### npm
+本版本未发布独立 PanDB CLI/MCP 安装包。下方命令和兼容标识符仅作为接口参考。上游 DBX 的 npm、Homebrew 和安装脚本不是 PanDB 发行渠道。如需独立二进制，请从 PanDB 源码构建。
 
 ```bash
-npm install -g @dbx-app/cli
-```
-
-### Homebrew
-
-```bash
-brew tap t8y2/tap
-brew install dbx-cli
-```
-
-通过 npm 安装时需要 Node.js 18.18.0 或更高版本。CLI 本身不依赖 `better-sqlite3`，也不受 Node.js native module ABI 影响。Homebrew 用户不需要单独管理 Node.js。
-
-### 独立原生版本
-
-`packages-v*` GitHub Release 会提供适用于 macOS、Linux 和 Windows 的 CLI 原生压缩包。下载对应平台的压缩包后，使用 `CLI-SHA256SUMS` 校验，解压即可直接运行 `dbx`，不需要 Node.js。
-
-```bash
-tar -xzf dbx-cli-linux-x64-gnu.tar.gz
-chmod +x dbx
-./dbx --version
-```
-
-如果使用自定义或便携版 DBX 数据目录，可以设置 `DBX_DATA_DIR`。
-
-查看版本：
-
-```bash
-dbx --version
+cargo build --locked --release -p dbx-cli --no-default-features
 ```
 
 ## 官方 Agent Skill
