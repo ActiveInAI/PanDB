@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { LANGUAGES } from "./languages.mjs";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dbxio.com";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export function decodeHtml(value) {
   return value.replace(/&(?:amp|quot|apos|lt|gt|#39|#x[\da-f]+|#\d+);/gi, (entity) => {

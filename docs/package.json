@@ -8,12 +8,13 @@
     "content:check": "node scripts/verify-doc-content.mjs",
     "seo:test": "node --test scripts/seo.test.mjs",
     "seo:check": "node scripts/verify-seo.mjs",
-    "prebuild": "pnpm seo:test && node scripts/verify-doc-content.mjs",
+    "prebuild": "pnpm release:check && pnpm seo:test && node scripts/verify-doc-content.mjs",
     "build": "next build",
     "postbuild": "node scripts/generate-sitemap.mjs && node scripts/verify-static-export.mjs && node scripts/verify-seo.mjs",
     "contributors:update": "node scripts/update-contributors.mjs",
     "start": "next start",
-    "postinstall": "fumadocs-mdx"
+    "postinstall": "fumadocs-mdx",
+    "release:check": "node scripts/verify-release-consistency.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "4.3.3",
@@ -26,7 +27,7 @@
     "fzstd": "0.1.1",
     "lucide-react": "1.64.0",
     "marked": "18.1.2",
-    "next": "16.4.3",
+    "next": "16.4.5",
     "postcss": "8.5.32",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -23,14 +23,14 @@ export function llmsIndex(pages: LlmPage[]): string {
   const sortedPages = [...pages].sort((left, right) => left.url.localeCompare(right.url, "en"));
   return (
     [
-      "# DBX",
+      "# PanDB",
       `> ${DEFAULT_DESCRIPTION}`,
-      "DBX is an Apache-2.0 database client, not a database server. The desktop app is approximately 25 MB; optional drivers, JRE packages, and plugins add downloads. Database capabilities vary by driver and engine.",
-      "The built-in AI assistant uses the provider you configure. MCP exposes selected DBX connections under access policies. Do not assume all features work with every database or that AI requests stay on the device.",
+      "PanDB is an Apache-2.0 database client, not a database server. The Linux x86_64 Web runtime is 126.16 MiB and the static frontend is 11.40 MiB for release 1.0.0; native desktop installers are not published. Optional drivers, JRE packages and plugins add downloads. Database capabilities vary by driver and engine.",
+      "The built-in AI assistant uses the provider you configure. MCP exposes selected PanDB connections under access policies. Do not assume all features work with every database or that AI requests stay on the device.",
       "## Official sources",
-      `- [English website](${SITE_URL}/en)`,
-      `- [中文官网](${SITE_URL}/cn)`,
-      "- [Source code and license](https://github.com/t8y2/dbx)",
+      `- [English documentation](${SITE_URL}/en)`,
+      `- [中文文档](${SITE_URL}/cn)`,
+      "- [Source code and license](https://github.com/ActiveInAI/PanDB)",
       `- [Release notes](${SITE_URL}/en/changelog): verify versions and downloads here rather than treating this file as live release metadata.`,
       `- [Supported databases](${SITE_URL}/en/databases)`,
       `- [Complete documentation text](${SITE_URL}/llms-full.txt): both languages, with source URLs for each document.`,

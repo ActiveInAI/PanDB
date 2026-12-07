@@ -5,15 +5,15 @@ import { buildMetadata, DEFAULT_OG_IMAGE } from "./metadata";
 
 test("metadata normalizes canonicals and uses matching BCP 47 alternates", () => {
   const metadata = buildMetadata({ title: "文档", description: "说明", path: "/cn/docs/?ref=test#intro", lang: "cn", markdownPath: "/cn/markdown/index.md" });
-  assert.equal(metadata.alternates?.canonical, "https://dbxio.com/cn/docs");
-  assert.deepEqual(metadata.alternates?.languages, { en: "https://dbxio.com/en/docs", "zh-CN": "https://dbxio.com/cn/docs", "x-default": "https://dbxio.com/en/docs" });
-  assert.deepEqual(metadata.alternates?.types, { "text/markdown": "https://dbxio.com/cn/markdown/index.md" });
+  assert.equal(metadata.alternates?.canonical, "http://localhost:3000/cn/docs");
+  assert.deepEqual(metadata.alternates?.languages, { en: "http://localhost:3000/en/docs", "zh-CN": "http://localhost:3000/cn/docs", "x-default": "http://localhost:3000/en/docs" });
+  assert.deepEqual(metadata.alternates?.types, { "text/markdown": "http://localhost:3000/cn/markdown/index.md" });
   assert.equal(metadata.openGraph?.url, metadata.alternates?.canonical);
 });
 
 test("locale replacement respects complete route segments", () => {
   const metadata = buildMetadata({ title: "English", description: "Description", path: "/english", lang: "en" });
-  assert.equal(metadata.alternates?.languages?.["zh-CN"], "https://dbxio.com/english");
+  assert.equal(metadata.alternates?.languages?.["zh-CN"], "http://localhost:3000/english");
 });
 
 test("default social cards use local PanDB artwork and README headers keep the PanDB mark", () => {

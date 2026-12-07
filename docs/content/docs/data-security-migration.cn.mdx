@@ -80,7 +80,7 @@ Docker 升级步骤：
 ```yaml
 services:
   dbx:
-    image: t8y2/dbx:latest
+    image: pandb-local:1.0.0 # locally built PanDB image; not a published image
     environment:
       DBX_DATA_DIR: /app/data
       DBX_SECRET_KEY_FILE: /run/secrets/dbx_secret_key

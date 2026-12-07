@@ -11,142 +11,33 @@ description: 安装 DBX、创建第一个连接，并了解桌面版、Docker �
 
 ## 选择安装方式
 
-<Tabs groupId="platform" items={['macOS', 'Windows', 'Linux', 'Docker']}>
-  <Tab value="macOS">
-    使用 Homebrew 安装：
+[PanDB 1.0.0 正式发行版](https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207)
 
-    ```bash
-    brew install --cask dbx
-    ```
+| 附件 | 压缩后大小 | 状态 |
+|---|---:|---|
+| [Linux x86_64 Web 运行包](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-v1.0.0-linux-x64-local.tar.gz) | 126.16 MiB | Ubuntu 本机已验收，含后端、前端和 DuckDB 驱动 |
+| [Web 静态前端](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-frontend-v1.0.0.zip) | 11.40 MiB | 需要兼容的 PanDB 后端 |
+| Windows/macOS/Linux 原生桌面安装包 | — | 本版本尚未发布 |
 
-    之后可用以下命令更新：
+[SHA-256 校验文件](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/SHA256SUMS.txt) · [验收记录](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/BUILD-VERIFICATION.md)
 
-    ```bash
-    brew upgrade --cask dbx
-    ```
+Linux 运行包采用 glibc 动态链接（Rust dev profile，去除调试段），不是静态运行包或原生桌面安装器。其他数据库驱动可能需要额外组件。下载并核验压缩包后运行：
 
-    也可以从 [GitHub Releases](https://github.com/ActiveInAI/PanDB/releases) 下载 `.dmg` 安装包。
+```bash
+tar -xzf PanDB-web-v1.0.0-linux-x64-local.tar.gz
+cd PanDB-web-linux-x64
+./start.sh
+```
 
-  </Tab>
-  <Tab value="Windows">
-    使用 Scoop 安装：
+打开 http://127.0.0.1:4224 完成首次密码设置；默认仅监听本机，数据保存在 `~/.pandb-web`。其他系统请从源码构建。上游 DBX 安装包和包管理器渠道不属于 PanDB 发行版。
 
-    ```bash
-    scoop bucket add dbx https://github.com/t8y2/scoop-bucket
-    scoop install dbx
-    ```
+## 自托管 Docker
 
-    之后可用以下命令更新：
+从 PanDB 源码构建，当前没有已核验的 PanDB 公共容器镜像。
 
-    ```bash
-    scoop update dbx
-    ```
-
-    也可以从 [GitHub Releases](https://github.com/ActiveInAI/PanDB/releases) 下载 `.msi` 安装包。
-
-  </Tab>
-  <Tab value="Linux">
-    使用 Flatpak 从 [FlatPark](https://flatpark.org/apps/com.dbxio.dbx/) 安装（适用于任意发行版）：
-
-    ```bash
-    flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
-    flatpak install flatpark com.dbxio.dbx
-    ```
-
-    之后可用以下命令更新：
-
-    ```bash
-    flatpak update com.dbxio.dbx
-    ```
-
-    银河麒麟 V10、统信 UOS 等系统推荐通过[星火应用商店](https://spk-resolv.spark-app.store/?spk=spk://store/development/dbx)安装，并选择 **APM 版本**。AmberPM 提供兼容运行环境，可减少发行版依赖差异导致的安装或启动问题，后续也可直接在星火应用商店客户端中获取更新。
-
-    <Callout type="warn">
-      APM 版本在兼容环境中运行 DBX。如果为 Agent/JDBC 驱动选择宿主机 Java，需要在路径前添加 `/host`，例如将 `/usr/bin/java` 填写为 `/host/usr/bin/java`。
-    </Callout>
-
-    也可以从 [GitHub Releases](https://github.com/ActiveInAI/PanDB/releases) 下载对应安装包：
-
-    | 格式 | 适用场景 |
-    |---|---|
-    | `.deb` | Debian、Ubuntu 及兼容发行版 |
-    | `.rpm` | Fedora、 CentOS、 SUSE 及兼容发行版 |
-    | `.AppImage` | 通用 Linux 桌面环境 |
-
-    如果使用 `.AppImage`，首次运行前可能需要添加执行权限：
-
-    ```bash
-    chmod +x DBX*.AppImage
-    ```
-
-  </Tab>
-  <Tab value="Docker">
-    Docker 版本适合部署在服务器上，并通过浏览器访问：
-
-    ```bash
-    docker run -d \
-      --pull=always \
-      --name dbx \
-      -p 4224:4224 \
-      -v dbx-data:/app/data \
-      t8y2/dbx:latest
-    ```
-
-    `latest` 标签会拉取当前发布版本。这里使用跨平台的 `dbx-data` 命名卷；中国大陆用户可改用 `docker.cnb.cool/dbxio.com/dbx:latest`，以获得更快的拉取速度。
-
-    ### 环境变量
-
-    Docker 镜像支持以下启动参数。使用 `-e 变量名=值` 指定，例如生产环境可添加 `-e DBX_PASSWORD=your-password`：
-
-    | 参数 | 默认值 | 用途 |
-    | --- | --- | --- |
-    | `DBX_PASSWORD` | 未设置 | Web 登录密码，生产环境建议设置 |
-    | `DBX_DISABLE_PASSWORD` | `false` | 设为 `true` 或 `1` 可关闭登录保护 |
-    | `DBX_DISABLE_PASSWORD_VIEWER` | `false` | 设为 `true` 或 `1` 后，已保存连接凭据不返回浏览器，关闭密码查看、含密码复制及含凭据同步导出 |
-    | `DBX_DATA_DIR` | `/app/data` | 持久化数据目录 |
-    | `DBX_PORT` | `4224` | 容器内监听端口 |
-    | `DBX_PUBLIC_BASE_PATH` | `/` | 子路径部署，例如 `/dbx` |
-
-    关闭密码查看后，已配置连接仍使用服务端保存的凭据。密码框显示固定占位符；不修改时保留原值，输入新值可替换原值。修改连接目标时不能复用隐藏的旧凭据，需要输入替换凭据。修改环境变量后请重启服务端并刷新浏览器。
-
-    启动后访问 `http://localhost:4224`。
-
-    `deploy/docker-compose.yml` 用于构建当前源码。若要部署已发布镜像，请使用 `deploy/docker-compose.release.yml`：
-
-    ```bash
-    docker compose -f deploy/docker-compose.release.yml up -d
-    ```
-
-    ```yaml
-    services:
-      dbx:
-        image: t8y2/dbx:latest
-        # 中国大陆用户可改用 CNB 镜像，以加快拉取速度：
-        # image: docker.cnb.cool/dbxio.com/dbx:latest
-        pull_policy: always
-        ports:
-          - "4224:4224"
-        volumes:
-          - dbx-data:/app/data
-        restart: unless-stopped
-
-    volumes:
-      dbx-data:
-    ```
-
-  </Tab>
-</Tabs>
-
-## 桌面版还是 Docker
-
-| 模式 | 适合场景 | 存储位置 | 需要注意 |
-| --- | --- | --- | --- |
-| 桌面版 | 本机日常工作、本地数据库文件、完整工作台 | 本机应用数据目录 | 支持本地 SQL 文件树/SQL 库、桌面 Deep Link 和操作系统文件集成 |
-| Docker / Web | 服务器自托管、远程浏览器访问 | Docker 卷或服务器数据目录 | 文件路径属于服务器；部分本地文件和桌面集成功能不可用 |
-
-桌面版和 Web 版共享大部分数据库工作流和 Rust 核心能力，但并非所有本地集成完全一致。需要 SQLite、DuckDB、Access、外部 SQL 文件或本机目录时，先确认文件实际位于哪台机器；Docker 中通常还需要把目录挂载进容器。
-
-<Callout type="info">通过 MCP 打开表或展示查询结果等桌面 UI 工具，需要 DBX 桌面版正在运行。只使用查询类 MCP 工具时，可以直接读取本机 DBX 数据目录，或连接 DBX Web/Docker 后端。</Callout>
+```bash
+docker compose -f deploy/docker-compose.yml up --build
+```
 
 ## 创建第一个连接
 
@@ -236,10 +127,10 @@ description: 安装 DBX、创建第一个连接，并了解桌面版、Docker �
 
 ### 环境要求
 
-- [Node.js](https://nodejs.org/) >= 22.13.0
-- [pnpm](https://pnpm.io/) 10.34.7
+- [Node.js](https://nodejs.org/) >= 22.13.0 (CI: 26.13.0)
+- [pnpm](https://pnpm.io/) 12.16.1
 - Make（macOS 和 Linux 需要；Windows 可选）
-- [Rust](https://www.rust-lang.org/tools/install) >= 1.88
+- [Rust](https://www.rust-lang.org/tools/install) 1.99.1
 
 ### 系统依赖
 
@@ -262,7 +153,7 @@ description: 安装 DBX、创建第一个连接，并了解桌面版、Docker �
 
 ```bash
 git clone https://github.com/ActiveInAI/PanDB.git
-cd dbx
+cd PanDB
 make
 ```
 

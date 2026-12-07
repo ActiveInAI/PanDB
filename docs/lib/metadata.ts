@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dbxio.com";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const SITE_NAME = "PanDB";
-export const DEFAULT_DESCRIPTION = "PanDB is a free, open-source database client for MySQL, PostgreSQL, SQLite, Redis and 100+ data systems, with SQL editing, AI assistance and Docker self-hosting.";
+export const DEFAULT_DESCRIPTION = "PanDB is a free, open-source database client for MySQL, PostgreSQL, SQLite, Redis and other data systems, with SQL editing, AI assistance and Docker self-hosting.";
 export const DEFAULT_OG_IMAGE = "/logo.png";
 
 const LOCALE_MAP: Record<string, string> = {

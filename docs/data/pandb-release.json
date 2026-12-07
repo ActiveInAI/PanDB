@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "tag": "pandb-source-v1.0.0-20261207",
+  "releaseUrl": "https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207",
+  "runtime": {
+    "name": "PanDB-web-v1.0.0-linux-x64-local.tar.gz",
+    "bytes": 132286587,
+    "url": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-v1.0.0-linux-x64-local.tar.gz"
+  },
+  "frontend": {
+    "name": "PanDB-web-frontend-v1.0.0.zip",
+    "bytes": 11953050,
+    "url": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-frontend-v1.0.0.zip"
+  },
+  "checksumsUrl": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/SHA256SUMS.txt",
+  "verificationUrl": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/BUILD-VERIFICATION.md",
+  "buildCommit": "feb37704c68e40a0b1183edfff7c9e0a2471ce46",
+  "builtDate": "2026-12-05",
+  "documentationDate": "2026-12-07"
+}

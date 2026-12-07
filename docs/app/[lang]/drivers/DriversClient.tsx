@@ -444,6 +444,7 @@ export function DriversClient({ initialCatalog, initialRegistry }: { initialCata
         <div className="max-w-[1180px] mx-auto px-7 max-[760px]:px-[18px]">
           <div className="grid justify-items-center max-w-[900px] mx-auto text-center">
             <h1 className="sr-only">{t.title}</h1>
+        <p className="mb-4 text-sm text-landing-muted">{lang === "cn" ? "下方为上游 DBX 兼容资源目录，未随 PanDB 1.0.0 统一发行或逐项验证。" : "The following upstream DBX compatibility catalog is not part of the PanDB 1.0.0 release or individually verified for it."}</p>
             <p className="min-w-0 mx-auto text-[15px] font-[460] leading-[1.7] text-landing-muted max-w-[760px] max-[760px]:text-[13px] max-[760px]:whitespace-normal max-[760px]:max-w-[300px]">{t.subtitle}</p>
           </div>
         </div>

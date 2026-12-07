@@ -3,19 +3,19 @@ import type { DocsLang } from "./i18n";
 
 const localizedDescription = {
   en: DEFAULT_DESCRIPTION,
-  cn: "DBX 是免费开源的数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis 等 100+ 种数据系统，提供 SQL 编辑、AI 助手与 Docker 自托管。",
+  cn: "PanDB 是免费开源的数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis 等多种数据系统，提供 SQL 编辑、AI 助手与 Docker 自托管。",
 } as const;
 
 const localizedFeatureList = {
   en: [
-    "Manage 100+ SQL, NoSQL, vector, time-series, embedded databases, and message queues",
+    "Manage SQL, NoSQL, vector, time-series, embedded databases, and message queues",
     "Desktop apps for Windows, macOS, and Linux",
     "Docker self-hosting for browser access",
     "AI-assisted SQL generation, explanation, optimization, and repair",
     "MCP Server integration for AI coding agents",
     "Schema browsing, schema diff, data editing, import, and export",
   ],
-  cn: ["统一管理 100+ 种 SQL、NoSQL、向量、时序、嵌入式数据库与消息队列", "提供 Windows、macOS 与 Linux 桌面端", "支持 Docker 自托管与浏览器访问", "支持 AI 生成、解释、优化与修复 SQL", "通过 MCP Server 连接 AI 编程智能体", "提供结构浏览、结构对比、数据编辑、导入与导出"],
+  cn: ["统一管理多种 SQL、NoSQL、向量、时序、嵌入式数据库与消息队列", "桌面端源码支持构建；本次未发布原生安装包", "支持 Docker 自托管与浏览器访问", "支持 AI 生成、解释、优化与修复 SQL", "通过 MCP Server 连接 AI 编程智能体", "提供结构浏览、结构对比、数据编辑、导入与导出"],
 } as const;
 
 export function buildSiteStructuredData() {
@@ -40,7 +40,6 @@ export function buildSiteStructuredData() {
       logo: `${SITE_URL}/logo.png`,
       sameAs: [
         "https://github.com/ActiveInAI/PanDB",
-        "https://www.npmjs.com/package/@dbx-app/mcp-server",
       ],
     },
   ] as const;
@@ -91,7 +90,7 @@ export function buildSoftwareApplicationStructuredData(lang: DocsLang, version: 
     description: localizedDescription[lang],
     applicationCategory: "DeveloperApplication",
     applicationSubCategory: "Database management",
-    operatingSystem: "Windows, macOS, Linux, Docker",
+    operatingSystem: "Linux x86_64 Web runtime (locally tested on Ubuntu)",
     softwareVersion: version,
     isAccessibleForFree: true,
     inLanguage: language,

@@ -3,6 +3,9 @@ title: 从源码编译与参与贡献
 description: 从零搭建 PanDB 开发环境，运行桌面版，完成第一次修改、测试并提交 Pull Request。
 ---
 
+<Callout type="info">当前发行附件与平台状态请见 [快速开始](/cn/docs/getting-started)。上游 DBX 驱动、插件和外部包属于兼容来源，不是本次 PanDB 发行附件。</Callout>
+
+
 这是一份面向第一次参与 PanDB 开发者的完整教程。跟着本页操作，你将完成：
 
 1. 准备 Node.js、pnpm、Rust 和系统编译依赖
@@ -46,7 +49,7 @@ PanDB 桌面版基于 Tauri、Vue 和 Rust。仓库当前要求：
 | 工具 | 版本 |
 | --- | --- |
 | Node.js | 22.13.0 或更高版本 |
-| pnpm | 10.34.7 |
+| pnpm | 12.16.1 |
 | Rust | 1.88 或更高版本 |
 | Git | 当前稳定版本 |
 | Make | macOS 和 Linux 需要；Windows 可选 |
@@ -57,7 +60,7 @@ PanDB 桌面版基于 Tauri、Vue 和 Rust。仓库当前要求：
 
 ```bash
 corepack enable
-corepack prepare pnpm@10.34.7 --activate
+corepack prepare pnpm@12.16.1 --activate
 node --version
 pnpm --version
 ```
@@ -65,7 +68,7 @@ pnpm --version
 如果你的 Node.js 安装不包含 Corepack，也可以执行：
 
 ```bash
-npm install --global pnpm@10.34.7
+npm install --global pnpm@12.16.1
 ```
 
 ### 安装 Rust
@@ -133,7 +136,7 @@ Tauri 的完整系统要求可以参考 [Tauri 官方前置依赖文档](https:/
 
 ```bash
 git clone https://github.com/<你的 GitHub 用户名>/dbx.git
-cd dbx
+cd PanDB
 git remote add upstream https://github.com/ActiveInAI/PanDB.git
 git remote -v
 ```
@@ -481,7 +484,7 @@ git push --force-with-lease
 重新启用仓库指定版本：
 
 ```bash
-corepack prepare pnpm@10.34.7 --activate
+corepack prepare pnpm@12.16.1 --activate
 ```
 
 ### 改了代码但界面没有变化
