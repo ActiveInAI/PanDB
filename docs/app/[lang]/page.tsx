@@ -200,6 +200,7 @@ export default async function LandingPage({ params }: { params: Promise<{ lang: 
             <p className="landing-hero-subtitle min-w-0 mt-5 mx-auto text-[17px] font-[460] leading-[1.8] whitespace-nowrap max-[900px]:max-w-[680px] max-[900px]:whitespace-normal max-[760px]:max-w-[320px] max-[760px]:text-[15px] max-[760px]:leading-[1.68]">{t.heroSubtitle}</p>
             <div className="w-full max-w-[520px] mt-10 max-[760px]:mt-7">
               <div className="grid gap-3 text-sm">
+                <p className="text-landing-muted">{l === "cn" ? "当前源码已修复安全依赖；此前构建的下载附件尚未包含修复。" : "The current source includes security dependency fixes; these earlier binary downloads do not yet contain them."} <a href="https://github.com/ActiveInAI/PanDB/blob/main/docs/SECURITY-DEPENDENCIES.md">{l === "cn" ? "详情" : "Details"}</a></p>
                 <a className="landing-final-link rounded-lg p-3 font-semibold" href={release.runtime.url}>{l === "cn" ? "下载 Linux x86_64 Web 运行包" : "Download Linux x86_64 Web runtime"} · {(release.runtime.bytes / 1048576).toFixed(2)} MiB</a>
                 <a className="landing-inline-link" href={release.frontend.url}>{l === "cn" ? "静态前端（需要后端）" : "Static frontend (backend required)"} · {(release.frontend.bytes / 1048576).toFixed(2)} MiB</a>
                 <a className="landing-inline-link" href={release.releaseUrl}>{l === "cn" ? "正式发行与校验文件" : "Release and checksums"}</a>

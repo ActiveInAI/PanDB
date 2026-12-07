@@ -155,6 +155,8 @@ Works with Claude Code, Cursor, Windsurf, and any MCP-compatible agent. Supports
 
 ## Installation
 
+> **Security update:** The current source includes dependency remediation dated 2026-12-07. Previously published binaries were built before that change; see the [security update](docs/SECURITY-DEPENDENCIES.md).
+
 [Official PanDB 1.0.0 release](https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207)
 
 | Artifact | Compressed size | Status |

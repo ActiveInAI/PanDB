@@ -155,6 +155,8 @@ cargo build --locked --release -p dbx-mcp
 
 ## 安装
 
+> **安全更新：** 当前源码已纳入 2026-12-07 的依赖修复。此前发布的二进制附件尚未包含本次修复，详见[依赖安全更新](docs/SECURITY-DEPENDENCIES.md)。
+
 [PanDB 1.0.0 正式发行版](https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207)
 
 | 附件 | 压缩后大小 | 状态 |
