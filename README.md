@@ -155,27 +155,35 @@ Works with Claude Code, Cursor, Windsurf, and any MCP-compatible agent. Supports
 
 ## Installation
 
-> **Security update:** The current source includes dependency remediation dated 2026-12-07. Previously published binaries were built before that change; see the [security update](docs/SECURITY-DEPENDENCIES.md).
 
-[Official PanDB 1.0.0 release](https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207)
+[Official PanDB 1.0.0 release](https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207-security)
 
 | Artifact | Compressed size | Status |
 |---|---:|---|
-| [Linux x86_64 Web runtime](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-v1.0.0-linux-x64-local.tar.gz) | 126.16 MiB | Tested on Ubuntu; includes backend, frontend and DuckDB driver |
-| [Static Web frontend](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-frontend-v1.0.0.zip) | 11.40 MiB | Requires a compatible PanDB backend |
+| [Linux x86_64 Web runtime](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/PanDB-web-v1.0.0-linux-x64-security-20261207.tar.gz) | 126.53 MiB | Tested on Ubuntu; includes backend, frontend and DuckDB driver |
+| [Static Web frontend](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/PanDB-web-frontend-v1.0.0-security-20261207.zip) | 11.41 MiB | Requires a compatible PanDB backend |
+| [Linux amd64 Web Debian installer](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/PanDB-web_1.0.0-security.20261207_amd64.deb) | 126.39 MiB | Manual Web installation; not a Tauri desktop app |
 | Windows/macOS/Linux native desktop installers | — | Not published for this release |
 
-[SHA-256 checksums](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/SHA256SUMS.txt) · [Verification](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/BUILD-VERIFICATION.md)
+[SHA-256 checksums](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/SHA256SUMS.txt) · [Verification](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/BUILD-VERIFICATION.md)
 
 The Linux runtime is glibc-linked (Rust dev profile with debug sections stripped), not a static distribution or native desktop installer. Other database drivers may require additional components. Download, verify the archive and run:
 
 ```bash
-tar -xzf PanDB-web-v1.0.0-linux-x64-local.tar.gz
+tar -xzf PanDB-web-v1.0.0-linux-x64-security-20261207.tar.gz
 cd PanDB-web-linux-x64
 ./start.sh
 ```
 
 Open http://127.0.0.1:4224 and complete initial password setup. The launcher binds to loopback by default and stores data in `~/.pandb-web`. Build from source for other platforms. Upstream DBX installers and package-manager channels are not PanDB releases.
+
+The Web .deb requires a compatible amd64 Debian/Ubuntu system with glibc 2.43 or newer. It installs manually; run pandb-web as a normal user. No automatic system service is registered. Extracted startup was verified on the build host, not system installation or other distributions.
+
+```bash
+sudo apt install ./PanDB-web_1.0.0-security.20261207_amd64.deb
+pandb-web
+```
+
 
 ## Self-Hosted (Docker)
 

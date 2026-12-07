@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import { LANGUAGES } from "./languages.mjs";
 import { SITE_URL } from "./seo.mjs";
 
+const release = JSON.parse(await readFile(new URL("../data/pandb-release.json", import.meta.url), "utf8"));
+const size = (asset) => (asset.bytes / 1048576).toFixed(2) + " MiB";
 const outputDirectory = fileURLToPath(new URL("../out/", import.meta.url));
 const scannedExtensions = new Set([".html", ".js", ".txt"]);
 const forbiddenEndpoint = "api.github.com";
@@ -47,7 +49,7 @@ const requiredContent = [
     file: `${language}.html`,
     includes: [`<html lang="${HTML_LANG[language] ?? language}"`, '"@type":"SoftwareApplication"'],
   })),
-  { file: "llms.txt", includes: ["126.16 MiB", "11.40 MiB", "Apache-2.0"] },
+  { file: "llms.txt", includes: [size(release.runtime), size(release.frontend), size(release.installer), "Apache-2.0"] },
 ];
 
 for (const requirement of requiredContent) {

@@ -155,27 +155,35 @@ cargo build --locked --release -p dbx-mcp
 
 ## 安装
 
-> **安全更新：** 当前源码已纳入 2026-12-07 的依赖修复。此前发布的二进制附件尚未包含本次修复，详见[依赖安全更新](docs/SECURITY-DEPENDENCIES.md)。
 
-[PanDB 1.0.0 正式发行版](https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207)
+[PanDB 1.0.0 正式发行版](https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207-security)
 
 | 附件 | 压缩后大小 | 状态 |
 |---|---:|---|
-| [Linux x86_64 Web 运行包](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-v1.0.0-linux-x64-local.tar.gz) | 126.16 MiB | Ubuntu 本机已验收，含后端、前端和 DuckDB 驱动 |
-| [Web 静态前端](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-frontend-v1.0.0.zip) | 11.40 MiB | 需要兼容的 PanDB 后端 |
+| [Linux x86_64 Web 运行包](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/PanDB-web-v1.0.0-linux-x64-security-20261207.tar.gz) | 126.53 MiB | Ubuntu 本机已验收，含后端、前端和 DuckDB 驱动 |
+| [Web 静态前端](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/PanDB-web-frontend-v1.0.0-security-20261207.zip) | 11.41 MiB | 需要兼容的 PanDB 后端 |
+| [Linux amd64 Web Debian 安装包](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/PanDB-web_1.0.0-security.20261207_amd64.deb) | 126.39 MiB | 手动安装的 Web 版；不是 Tauri 桌面应用 |
 | Windows/macOS/Linux 原生桌面安装包 | — | 本版本尚未发布 |
 
-[SHA-256 校验文件](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/SHA256SUMS.txt) · [验收记录](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/BUILD-VERIFICATION.md)
+[SHA-256 校验文件](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/SHA256SUMS.txt) · [验收记录](https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/BUILD-VERIFICATION.md)
 
 Linux 运行包采用 glibc 动态链接（Rust dev profile，去除调试段），不是静态运行包或原生桌面安装器。其他数据库驱动可能需要额外组件。下载并核验压缩包后运行：
 
 ```bash
-tar -xzf PanDB-web-v1.0.0-linux-x64-local.tar.gz
+tar -xzf PanDB-web-v1.0.0-linux-x64-security-20261207.tar.gz
 cd PanDB-web-linux-x64
 ./start.sh
 ```
 
 打开 http://127.0.0.1:4224 完成首次密码设置；默认仅监听本机，数据保存在 `~/.pandb-web`。其他系统请从源码构建。上游 DBX 安装包和包管理器渠道不属于 PanDB 发行版。
+
+Debian/Ubuntu 兼容系统需要 glibc 2.43 或更新版本。Web 版 .deb 可手动安装，然后以普通用户运行 pandb-web；不自动注册系统服务。本机验证了解包启动，未对其他发行版或宿主机系统安装作验收。
+
+```bash
+sudo apt install ./PanDB-web_1.0.0-security.20261207_amd64.deb
+pandb-web
+```
+
 
 ## 自托管 (Docker)
 

@@ -1,4 +1,5 @@
 import { DEFAULT_DESCRIPTION, getHtmlLang, SITE_URL } from "./metadata";
+import release from "../data/pandb-release.json";
 
 export interface LlmPage {
   url: string;
@@ -25,7 +26,7 @@ export function llmsIndex(pages: LlmPage[]): string {
     [
       "# PanDB",
       `> ${DEFAULT_DESCRIPTION}`,
-      "PanDB is an Apache-2.0 database client, not a database server. The Linux x86_64 Web runtime is 126.16 MiB and the static frontend is 11.40 MiB for release 1.0.0; native desktop installers are not published. Optional drivers, JRE packages and plugins add downloads. Database capabilities vary by driver and engine.",
+      `PanDB is an Apache-2.0 database client, not a database server. Release ${release.version} includes a Linux x86_64 Web runtime (${(release.runtime.bytes / 1048576).toFixed(2)} MiB), static frontend (${(release.frontend.bytes / 1048576).toFixed(2)} MiB) and Web Debian installer (${(release.installer.bytes / 1048576).toFixed(2)} MiB). Native desktop installers are not published. Optional drivers, JRE packages and plugins add downloads. Database capabilities vary by driver and engine.`,
       "The built-in AI assistant uses the provider you configure. MCP exposes selected PanDB connections under access policies. Do not assume all features work with every database or that AI requests stay on the device.",
       "## Official sources",
       `- [English documentation](${SITE_URL}/en)`,

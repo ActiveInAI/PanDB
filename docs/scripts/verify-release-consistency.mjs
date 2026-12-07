@@ -9,7 +9,7 @@ const release = JSON.parse(readFileSync(join(docs, "data/pandb-release.json"), "
 const size = (asset) => (asset.bytes / 1048576).toFixed(2);
 const read = (p) => readFileSync(join(repo, p), "utf8");
 const downloadBase = `https://github.com/ActiveInAI/PanDB/releases/download/${release.tag}/`;
-for (const asset of [release.runtime, release.frontend]) {
+for (const asset of [release.runtime, release.frontend, release.installer]) {
   assert.equal(asset.url, downloadBase + asset.name);
   assert.ok(Number.isSafeInteger(asset.bytes) && asset.bytes > 0);
 }
@@ -17,7 +17,7 @@ assert.equal(release.checksumsUrl, downloadBase + "SHA256SUMS.txt");
 assert.equal(release.verificationUrl, downloadBase + "BUILD-VERIFICATION.md");
 for (const path of ["README.md", "README.zh-CN.md", "docs/content/docs/getting-started.mdx", "docs/content/docs/getting-started.cn.mdx"]) {
   const body = read(path);
-  for (const asset of [release.runtime, release.frontend]) {
+  for (const asset of [release.runtime, release.frontend, release.installer]) {
     assert.ok(body.includes(asset.url), path + ": release asset URL");
     assert.ok(body.includes(size(asset) + " MiB"), path + ": measured size");
   }

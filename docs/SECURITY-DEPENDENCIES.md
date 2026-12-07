@@ -13,4 +13,4 @@ This source revision addresses the open GitHub dependency alerts observed on 202
 
 The previous 0.65.1 `russh` pinned RSA to a vulnerable prerelease; the updated compatible dependency chain resolves stable RSA. Existing lockfiles were updated without broad dependency upgrades or ignoring advisories. Root npm audit returned zero known advisories. Dependency versions are not a substitute for a comprehensive security audit.
 
-The existing GitHub runtime and frontend attachments released on 2026-12-05 and reissued with documentation on 2026-12-07 predate this source remediation. They are not patched application builds. Rebuild from the remediated source before relying on these fixes in an installed binary.
+The 2026-12-07 security rebuild replaces the previously published runtime and frontend with newly compiled artifacts from the remediated source. See the current GitHub release and its build verification; historic attachments remain historic and are not patched.
