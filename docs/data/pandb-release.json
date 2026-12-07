@@ -1,20 +1,25 @@
 {
   "version": "1.0.0",
-  "tag": "pandb-source-v1.0.0-20261207",
-  "releaseUrl": "https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207",
+  "tag": "pandb-source-v1.0.0-20261207-security",
+  "releaseUrl": "https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207-security",
   "runtime": {
-    "name": "PanDB-web-v1.0.0-linux-x64-local.tar.gz",
-    "bytes": 132286587,
-    "url": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-v1.0.0-linux-x64-local.tar.gz"
+    "name": "PanDB-web-v1.0.0-linux-x64-security-20261207.tar.gz",
+    "bytes": 132679390,
+    "url": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/PanDB-web-v1.0.0-linux-x64-security-20261207.tar.gz"
   },
   "frontend": {
-    "name": "PanDB-web-frontend-v1.0.0.zip",
-    "bytes": 11953050,
-    "url": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/PanDB-web-frontend-v1.0.0.zip"
+    "name": "PanDB-web-frontend-v1.0.0-security-20261207.zip",
+    "bytes": 11959801,
+    "url": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/PanDB-web-frontend-v1.0.0-security-20261207.zip"
   },
-  "checksumsUrl": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/SHA256SUMS.txt",
-  "verificationUrl": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207/BUILD-VERIFICATION.md",
-  "buildCommit": "feb37704c68e40a0b1183edfff7c9e0a2471ce46",
-  "builtDate": "2026-12-05",
-  "documentationDate": "2026-12-07"
+  "checksumsUrl": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/SHA256SUMS.txt",
+  "verificationUrl": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/BUILD-VERIFICATION.md",
+  "buildCommit": "f614bccb7b49302de0f427995655b5214f6b04c0",
+  "builtDate": "2026-12-07",
+  "documentationDate": "2026-12-07",
+  "installer": {
+    "name": "PanDB-web_1.0.0-security.20261207_amd64.deb",
+    "bytes": 132527168,
+    "url": "https://github.com/ActiveInAI/PanDB/releases/download/pandb-source-v1.0.0-20261207-security/PanDB-web_1.0.0-security.20261207_amd64.deb"
+  }
 }

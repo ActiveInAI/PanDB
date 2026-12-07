@@ -17,3 +17,9 @@ The 2026-12-07 documentation revision retains the 2026-12-05 application build (
 - Next.js docs-only patch 16.4.3 → 16.4.5 resolves the observed security build check; application dependencies are unchanged.
 
 Run `node docs/scripts/verify-release-consistency.mjs`, also part of docs prebuild. Update the release manifest and associated release-facing facts whenever a new product build is published. Local static site verification does not imply a production deployment.
+
+## Security rebuild — 2026-12-07
+
+The security release supersedes the earlier documentation-only revision. Application build commit: f614bccb7b49302de0f427995655b5214f6b04c0. The new runtime (126.53 MiB), frontend (11.41 MiB) and Web Debian installer (126.39 MiB) were generated locally from the remediated source. The release manifest now points to the new assets; native desktop installers remain unavailable.
+
+The manual Web Debian package recipe is scripts/package-pandb-web-deb.py. Its payload was reproduced and compared byte-for-byte; the package declares glibc >= 2.43 and has no system-service installation script.
