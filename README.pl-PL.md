@@ -1,5 +1,7 @@
 # PanDB
 
+> Aktualizacja zabezpieczeń 2026-12-07 dotyczy kodu źródłowego; opublikowane wcześniej pliki binarne nie zawierają tej poprawki. [Szczegóły](docs/SECURITY-DEPENDENCIES.md).
+
 PanDB to otwarte narzędzie do zarządzania bazami danych, rozwijane na bazie DBX.
 
 [Wydanie 1.0.0](https://github.com/ActiveInAI/PanDB/releases/tag/pandb-source-v1.0.0-20261207): pakiet Linux Web x86_64 (126,16 MiB) oraz frontend (11,40 MiB). Natywne instalatory Windows, macOS i Linux nie zostały opublikowane.
